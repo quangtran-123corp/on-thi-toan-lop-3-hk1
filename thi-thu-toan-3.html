@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Thi thử Toán 3</title>
+<meta name="claude:search" content="App thi thử Toán lớp 3 học kì 1 bằng tiếng Việt. Bé làm đề 40 phút, thang điểm 10, được chấm ngay kèm lời giải, và luyện riêng toán có lời giải bằng hai phép tính với sơ đồ đoạn thẳng. Giao diện bảng xanh phấn trắng và giấy ô li. Grade 3 math mock exam, quiz, practice test.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12201b);--ink:light-dark(#17231f,#eef4f0);--soft:light-dark(#53635c,#a9bbb2);--line:light-dark(#c9d6d0,#33493f);--card:light-dark(#ffffff,#1a2c25);--tint:light-dark(#fff6d6,#38321a);--grid:light-dark(#dcebf7,#1c3029);--board:#1f5a47;--act:light-dark(#1f5a47,#8fdcbc);--onact:light-dark(#fff,#10231b);--red:light-dark(#c8102e,#ff8b95);--ok:light-dark(#13713f,#7fdca6);--chalk:#ffd95e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,5.5vw,52px)}h2{font-size:clamp(26px,3.6vw,34px)}h3{font-size:20px}
+p{margin:.5em 0;max-width:68ch}
+.band{padding:clamp(26px,4vw,52px) max(16px,calc((100vw - 1080px)/2))}
+.board{background:var(--board);color:#fff;border-bottom:12px solid #a8733c}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.grid{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+button,select,input{font:inherit;color:inherit}
+button{min-height:46px;padding:8px 18px;border:2px solid var(--act);border-radius:10px;background:var(--card);color:var(--act);font-weight:600;cursor:pointer}
+button.go{background:var(--act);color:var(--onact)}
+.board button{background:transparent;border-color:#fff;color:#fff}.board button.go{background:var(--chalk);border-color:var(--chalk);color:#17231f}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.soft{color:var(--soft);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:20px}
+.cards>button{display:block;text-align:left;border:2px solid var(--line);color:var(--ink);font-weight:400;padding:16px 18px}
+.cards>button:hover{border-color:var(--act)}
+.cards h3{margin-bottom:4px}.cards span{display:block;font-size:15px;color:var(--soft)}
+.cards .big{font:700 30px/1.1 "Baloo 2",sans-serif;color:var(--red);float:right;margin-left:10px}
+.dots{display:flex!important;gap:6px;margin-top:10px;align-items:center}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--act)}.dots i.on{background:var(--act)}
+.bar{position:sticky;top:0;z-index:5;background:var(--board);color:#fff;padding:8px max(16px,calc((100vw - 860px)/2));display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+.bar b{font:700 26px/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}.bar b.late{color:var(--chalk)}
+.bar button{background:transparent;border-color:#fff;color:#fff}.bar button.go{background:var(--chalk);border-color:var(--chalk);color:#17231f}.sp{flex:1}
+.sheet{padding:26px max(12px,calc((100vw - 860px)/2)) 60px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px clamp(14px,3vw,26px);margin:16px 0;scroll-margin-top:80px}
+.q>h3 small{font:400 15px "Be Vietnam Pro",sans-serif;color:var(--soft)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:12px 0}
+.pick.long{grid-template-columns:minmax(0,1fr)}
+.pick label{display:flex;gap:10px;align-items:center;min-height:46px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;cursor:pointer;line-height:1.35}
+.pick label:has(:checked){border-color:var(--act);background:var(--tint)}
+.pick input{width:20px;height:20px;flex:none;accent-color:var(--board);margin:0}
+.pick label.r{border-color:var(--ok)}.pick label.w{border-color:var(--red)}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px 26px;margin-top:12px}
+.it,.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:18px}
+.n,.o,.un{height:46px;border:2px solid var(--line);border-radius:8px;background:var(--bg);text-align:center;font-size:18px;font-weight:600}
+.n{width:86px}.o{width:66px}.un{padding:0 8px;max-width:100%}
+.n:focus,.o:focus{border-color:var(--act)}
+.st{border-top:1px dashed var(--line);margin-top:16px;padding-top:12px}.st>b{display:block}
+.note{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--tint)}.note p{margin:.25em 0}
+.good{color:var(--ok);font-weight:700}.badc{color:var(--red);font-weight:700}
+.fr{display:inline-grid;text-align:center;vertical-align:middle;line-height:1.1;margin:0 3px;font-size:.92em}.fr i{border-top:2px solid;font-style:normal;padding:0 4px}
+.fig{display:block;max-width:100%;height:auto;margin:12px 0;color:var(--ink)}
+.dia{margin:14px 0;display:grid;gap:10px;font-size:15px;line-height:1.3}
+.dr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center}
+.segs{display:flex;height:38px}.segs i{border:2px solid;margin-right:-2px;display:grid;place-items:center;font-style:normal;font-weight:700;overflow:hidden;white-space:nowrap}
+.segs .x{border-style:dashed;opacity:.9}.segs .y{background:var(--chalk);color:#17231f;border-color:currentColor}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.chain i{font-style:normal;font-weight:700;border:2px solid;border-radius:8px;padding:8px 12px}
+.score{font:700 clamp(64px,12vw,104px)/1 "Baloo 2",sans-serif;color:var(--chalk)}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 64px;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.tp div{height:14px;border-radius:7px;background:var(--line);overflow:hidden}.tp div i{display:block;height:100%;background:var(--act)}.tp div i.lo{background:var(--red)}
+.sol{margin:8px 0;text-align:center}.sol p{margin:.15em auto}
+dialog{border:0;border-radius:14px;background:var(--card);color:var(--ink);padding:24px;max-width:min(440px,92vw)}dialog::backdrop{background:#0009}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:20px}.dr{grid-template-columns:80px minmax(0,1fr)}.calc{gap:6px}.calc .n{width:66px}.calc .o{width:60px}.bar{gap:8px;flex-wrap:nowrap}.bar button{flex:none}.bar .sp{display:none}.bar span{flex:1}.bar b{font-size:20px}.bar span{font-size:14px}.bar button{padding:6px 9px;font-size:14px}}
+</style></head><body>
+<main id="app"></main>
+<dialog id="dlg"><h3 id="dt"></h3><p id="dp"></p><div class="row"><button class="go" id="dy"></button><button id="dn">Quay lại</button></div></dialog>
+<script>
+/*GEN*/
+// Bộ sinh đề: cùng một mã đề luôn ra cùng một đề.
+function rng(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);
+ const f=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const r={i:(a,b)=>a+Math.floor(f()*(b-a+1)),p:a=>a[Math.floor(f()*a.length)],s:a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}};
+ for(let i=0;i<5;i++)f();return r}
+const fr=k=>`<span class="fr"><span>1</span><i>${k}</i></span>`;
+const up=s=>s[0].toUpperCase()+s.slice(1),low=s=>s[0].toLowerCase()+s.slice(1);
+const cal=(a,o,b)=>o=='+'?a+b:o=='−'?a-b:o=='×'?a*b:a/b;
+
+const TY={
+ gap:{n:'Gấp lên rồi tính cả hai',d:'Buổi chiều gấp 3 lần buổi sáng. Cả hai buổi?'},
+ giam:{n:'Giảm đi rồi tính cả hai',d:'Thùng hai bằng một phần tư thùng một. Cả hai thùng?'},
+ hon:{n:'Nhiều hơn, ít hơn rồi tính cả hai',d:'Nam nhiều hơn nữ 24 bạn. Cả trường?'},
+ nhan:{n:'Nhân rồi trừ',d:'6 chuồng, mỗi chuồng 55 con, bán 180 con. Còn lại?'},
+ tru:{n:'Bớt đi rồi chia đều',d:'Có 150 quyển, để lại 30, chia đều 4 tổ. Mỗi tổ?'},
+ chia:{n:'Chia hai lần',d:'Bánh xếp vào hộp, hộp xếp vào thùng. Mấy thùng?'}};
+const TK=Object.keys(TY);
+const DUO=[
+ {A:'Buổi sáng cửa hàng bán được',B:'Buổi chiều cửa hàng bán được',all:'Cả hai buổi cửa hàng bán được',n:'ki-lô-gam gạo',un:'kg gạo',u:'kg',pa:'số gạo buổi sáng',pb:'số gạo buổi chiều',la:'Buổi sáng',lb:'Buổi chiều',lo:45,hi:180},
+ {A:'Đội Một trồng được',B:'Đội Hai trồng được',all:'Cả hai đội trồng được',n:'cây',un:'cây',u:'cây',pa:'số cây của đội Một',pb:'số cây của đội Hai',la:'Đội Một',lb:'Đội Hai',lo:60,hi:190},
+ {A:'Thùng thứ nhất đựng được',B:'Thùng thứ hai đựng được',all:'Cả hai thùng đựng được',n:'lít dầu',un:'lít dầu',u:'lít',pa:'số dầu ở thùng thứ nhất',pb:'số dầu ở thùng thứ hai',la:'Thùng 1',lb:'Thùng 2',lo:48,hi:160},
+ {A:'Lớp 3A quyên góp được',B:'Lớp 3B quyên góp được',all:'Cả hai lớp quyên góp được',n:'quyển sách',un:'quyển sách',u:'quyển',pa:'số sách của lớp 3A',pb:'số sách của lớp 3B',la:'Lớp 3A',lb:'Lớp 3B',lo:36,hi:120},
+ {A:'Bác Tư nuôi được',B:'Cô Năm nuôi được',all:'Cả hai người nuôi được',n:'con gà',un:'con gà',u:'con',pa:'số gà của bác Tư',pb:'số gà của cô Năm',la:'Bác Tư',lb:'Cô Năm',lo:50,hi:180},
+ {A:'Bạn Nam sưu tầm được',B:'Bạn Hà sưu tầm được',all:'Cả hai bạn sưu tầm được',n:'con tem',un:'con tem',u:'con tem',pa:'số tem của Nam',pb:'số tem của Hà',la:'Nam',lb:'Hà',lo:24,hi:90},
+ {A:'Ngày thứ nhất đội thợ sửa được',B:'Ngày thứ hai đội thợ sửa được',all:'Cả hai ngày đội thợ sửa được',n:'mét đường',un:'m đường',u:'m',pa:'số mét đường ngày thứ nhất',pb:'số mét đường ngày thứ hai',la:'Ngày 1',lb:'Ngày 2',lo:45,hi:170}];
+const NH=[
+ (k,a,b)=>[`Nhà bác Hiển có ${k} khu chuồng, mỗi khu có ${a} con lợn. Bác đã bán đi ${b} con lợn. Hỏi nhà bác Hiển còn lại bao nhiêu con lợn?`,'Lúc đầu nhà bác Hiển có số con lợn là:','Nhà bác Hiển còn lại số con lợn là:',['Nhà bác Hiển đã bán số con lợn là:','Mỗi khu chuồng có số con lợn là:'],'con lợn','con'],
+ (k,a,b)=>[`Cửa hàng nhập về ${k} thùng sữa, mỗi thùng có ${a} hộp. Cửa hàng đã bán ${b} hộp sữa. Hỏi cửa hàng còn lại bao nhiêu hộp sữa?`,'Cửa hàng nhập về số hộp sữa là:','Cửa hàng còn lại số hộp sữa là:',['Cửa hàng đã bán số hộp sữa là:','Mỗi thùng có số hộp sữa là:'],'hộp sữa','hộp'],
+ (k,a,b)=>[`Thư viện có ${k} giá sách, mỗi giá có ${a} quyển sách. Các bạn đã mượn ${b} quyển. Hỏi thư viện còn lại bao nhiêu quyển sách?`,'Lúc đầu thư viện có số quyển sách là:','Thư viện còn lại số quyển sách là:',['Các bạn đã mượn số quyển sách là:','Mỗi giá có số quyển sách là:'],'quyển sách','quyển'],
+ (k,a,b)=>[`Vườn nhà Lan có ${k} luống hoa, mỗi luống có ${a} bông hoa. Mẹ đã cắt ${b} bông để bán. Hỏi trong vườn còn lại bao nhiêu bông hoa?`,'Lúc đầu trong vườn có số bông hoa là:','Trong vườn còn lại số bông hoa là:',['Mẹ đã cắt số bông hoa là:','Mỗi luống có số bông hoa là:'],'bông hoa','bông'],
+ (k,a,b)=>[`Có ${k} xe chở xi măng, mỗi xe chở ${a} bao. Người ta đã dùng hết ${b} bao xi măng. Hỏi còn lại bao nhiêu bao xi măng?`,'Các xe chở tất cả số bao xi măng là:','Còn lại số bao xi măng là:',['Người ta đã dùng số bao xi măng là:','Mỗi xe chở số bao xi măng là:'],'bao xi măng','bao']];
+const TR=[
+ (a,b,k)=>[`Cô giáo có ${a} quyển vở. Cô để lại ${b} quyển, số vở còn lại cô chia đều cho ${k} tổ. Hỏi mỗi tổ nhận được bao nhiêu quyển vở?`,'Số quyển vở cô đem chia là:','Mỗi tổ nhận được số quyển vở là:',['Cô để lại số quyển vở là:','Lúc đầu cô có số quyển vở là:'],'quyển vở','quyển'],
+ (a,b,k)=>[`Một cuộn dây dài ${a} m. Chú thợ cắt lấy ${b} m, đoạn dây còn lại chú cắt thành ${k} đoạn bằng nhau. Hỏi mỗi đoạn bằng nhau đó dài bao nhiêu mét?`,'Đoạn dây còn lại dài số mét là:','Mỗi đoạn bằng nhau dài số mét là:',['Chú thợ đã cắt lấy số mét dây là:','Cả cuộn dây dài số mét là:'],'mét','m'],
+ (a,b,k)=>[`Cửa hàng có ${a} lít nước mắm. Sau khi bán ${b} lít, số còn lại được rót đều vào ${k} can. Hỏi mỗi can có bao nhiêu lít nước mắm?`,'Cửa hàng còn lại số lít nước mắm là:','Mỗi can có số lít nước mắm là:',['Cửa hàng đã bán số lít nước mắm là:','Lúc đầu cửa hàng có số lít nước mắm là:'],'lít nước mắm','lít'],
+ (a,b,k)=>[`Bà hái được ${a} quả cam. Bà biếu hàng xóm ${b} quả, số cam còn lại bà xếp đều vào ${k} rổ. Hỏi mỗi rổ có bao nhiêu quả cam?`,'Bà còn lại số quả cam là:','Mỗi rổ có số quả cam là:',['Bà biếu hàng xóm số quả cam là:','Bà hái được số quả cam là:'],'quả cam','quả']];
+const CH=[['bánh nướng','cái'],['bút chì','cái'],['quả trứng','quả'],['cái cốc','cái'],['bánh dẻo','cái']];
+function word(type,r){
+ let a,k,b,w;
+ if(type=='gap'||type=='giam'||type=='hon'){
+  const d=r.p(DUO),w={u:d.u,n:d.n};let rel,o,m;
+  a=r.i(d.lo,d.hi);
+  if(type=='gap'){k=r.i(2,Math.min(5,Math.floor(980/a)-1));o='×';m=k;rel=`${up(d.pb)} gấp ${k} lần ${d.pa}.`;w.h1=`“Gấp ${k} lần” thì làm phép nhân.`}
+  else if(type=='giam'){k=r.i(2,6);a=Math.ceil(d.lo/k)*k+k*r.i(0,Math.floor((d.hi-d.lo)/k)-1);o=':';m=k;rel=r.i(0,1)?`${up(d.pb)} bằng ${fr(k)} ${d.pa}.`:`${up(d.pb)} bằng ${d.pa} giảm đi ${k} lần.`;w.h1='“Giảm đi mấy lần” hay “bằng một phần mấy” thì làm phép chia.'}
+  else{const more=r.i(0,1);k=r.i(8,Math.floor(a/2));o=more?'+':'−';m=k;rel=`${up(d.pb)} ${more?'nhiều hơn':'ít hơn'} ${d.pa} ${k} ${d.u}.`;w.h1=more?'“Nhiều hơn” thì làm phép cộng.':'“Ít hơn” thì làm phép trừ.'}
+  const c=cal(a,o,m);
+  w.q=`${d.A} ${a} ${d.un}. ${rel} Hỏi ${low(d.all)} bao nhiêu ${d.n}?`;
+  w.s=[{t:`${d.B} số ${d.n} là:`,a,o,b:m,c,u:d.u},{t:`${d.all} số ${d.n} là:`,a,o:'+',b:c,c:a+c,u:d.u}];
+  w.bad=[`${d.A} số ${d.n} là:`,`Hai bên hơn kém nhau số ${d.n} là:`];
+  w.f1=`Đề đã cho ${d.la}: ${a} ${d.u}. ${d.lb} thì chưa biết, nên phải tìm trước.`;
+  w.h2='“Cả hai” thì gộp hai số lại, làm phép cộng.';
+  w.dia={k:type,a,m,o,la:d.la,lb:d.lb,u:d.u};
+  w.type=type;w.stop=`Con mới tìm được ${d.pb}. Đề hỏi cả hai, nên phải làm thêm một phép cộng.`;
+  w.opt=r.s([w.s[0].t,w.s[1].t,...w.bad]);w.uo=units(d.u,r);return w}
+ if(type=='nhan'){k=r.i(3,8);a=r.i(24,Math.floor(900/k)>95?95:Math.floor(900/k));b=r.i(Math.ceil(k*a*.2),Math.floor(k*a*.7));
+  const x=r.p(NH)(k,a,b);w={q:x[0],s:[{t:x[1],a,o:'×',b:k,c:a*k,u:x[5]},{t:x[2],a:a*k,o:'−',b,c:a*k-b,u:x[5]}],bad:x[3],n:x[4],u:x[5],
+  f1:'Muốn biết còn lại bao nhiêu, phải biết lúc đầu có tất cả bao nhiêu.',h1:`Có ${k} phần bằng nhau, mỗi phần ${a}, thì làm phép nhân.`,h2:'Đã bớt đi thì làm phép trừ.',stop:'Con mới tìm được số lúc đầu. Đề hỏi số còn lại, nên phải trừ đi phần đã bớt.',dia:{k:type,a,m:k,b,u:x[5]}}}
+ if(type=='tru'){k=r.i(3,8);const c=r.i(12,Math.min(70,Math.floor(600/k)));b=r.i(15,90);a=c*k+b;
+  const x=r.p(TR)(a,b,k);w={q:x[0],s:[{t:x[1],a,o:'−',b,c:a-b,u:x[5]},{t:x[2],a:a-b,o:':',b:k,c,u:x[5]}],bad:x[3],n:x[4],u:x[5],
+  f1:'Chỉ phần còn lại mới đem chia, nên phải tìm phần còn lại trước.',h1:'Lấy bớt đi thì làm phép trừ.',h2:`Chia đều thành ${k} phần thì làm phép chia.`,stop:'Con mới tìm được phần còn lại. Đề hỏi mỗi phần, nên phải chia tiếp.',dia:{k:type,a,b,m:k,u:x[5]}}}
+ if(type=='chia'){const [n0,cl]=r.p(CH),k1=r.i(4,9);k=r.i(3,8);const c=r.i(3,Math.min(14,Math.floor(960/k/k1)));a=c*k*k1;
+  const nm=n0.startsWith(cl)?n0:cl+' '+n0;w={q:`Người ta xếp ${a} ${nm} vào các hộp, mỗi hộp ${k1} ${cl}. Sau đó xếp các hộp vào thùng, mỗi thùng ${k} hộp. Hỏi xếp được bao nhiêu thùng?`,
+  s:[{t:'Xếp được số hộp là:',a,o:':',b:k1,c:a/k1,u:'hộp'},{t:'Xếp được số thùng là:',a:a/k1,o:':',b:k,c,u:'thùng'}],bad:[`Mỗi hộp có số ${nm} là:`,'Mỗi thùng có số hộp là:'],n:'thùng',u:'thùng',
+  f1:'Thùng dùng để đựng hộp, nên phải biết có bao nhiêu hộp trước.',h1:`Cứ ${k1} ${cl} vào một hộp thì làm phép chia.`,h2:`Cứ ${k} hộp vào một thùng thì lại làm phép chia.`,stop:'Con mới tìm được số hộp. Đề hỏi số thùng, nên phải chia thêm một lần nữa.',dia:{k:type,a,m:k1,b:k,n:nm,cl}};
+  w.uo=r.s(['thùng','hộp',cl])}
+ w.type=type;w.opt=r.s([w.s[0].t,w.s[1].t,...w.bad]);w.uo=w.uo||units(w.u,r);return w}
+function units(u,r){return r.s([u,...r.s(['kg','lít','m','cây','quyển','con','hộp','quả'].filter(x=>!u.startsWith(x))).slice(0,2)])}
+
+const TP={so:'Số và cấu tạo số',tp:'Tìm số chưa biết',phan:'Một phần mấy',dv:'Đơn vị đo',hinh:'Hình học',bt:'Biểu thức, chia có dư',tinh:'Đặt tính rồi tính',ss:'So sánh',word:'Bài giải 2 phép tính',nc:'Câu nâng cao'};
+const svg=(w,h,s)=>`<svg class="fig" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke="currentColor" stroke-width="2.5" role="img" aria-label="Hình vẽ của câu hỏi">${s}</svg>`;
+const tx=(x,y,s)=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" font-size="17" font-weight="600" text-anchor="middle">${s}</text>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="currentColor"/>`;
+function mc(r,t,p,q,ans,wr,ex,fig,suf=''){
+ const set=[ans];for(const x of wr)if(!set.includes(x)&&set.length<4&&(typeof x!='number'||x>=0))set.push(x);
+ let d=1;while(typeof ans=='number'&&set.length<4){if(!set.includes(ans+d))set.push(ans+d);d=d>0?-d:-d+1;if(ans+d<0)d=-d+1}
+ const o=r.s(set);return{k:'mc',t,p,q,o:o.map(x=>x+suf),a:o.indexOf(ans),ex,fig}}
+function V(list,n,r){return list[(n==null?r.i(0,99):n)%list.length]()}
+function exam(key){
+ const r=rng('v1'+key),m=/^d(\d+)$/.exec(key),x=m?+m[1]-1:null,v=o=>x==null?null:x+o,Q=[];
+ Q.push(V([
+  ()=>{const n=r.i(12,98)*10-1;return mc(r,'so',.5,`Số liền sau của ${n} là:`,n+1,[n-1,n+10,n+11],`Số liền sau hơn số đã cho 1 đơn vị: ${n} + 1 = ${n+1}.`)},
+  ()=>{const [a,b,c]=r.s([1,2,3,4,5,6,7,8,9]),n=a*100+b*10+c,z=r.i(0,2),g=[a*100,b*10,c][z],d=[a,b,c][z];return mc(r,'so',.5,`Giá trị của chữ số ${d} trong số ${n} là:`,g,[d,d*10,d*100,n%100],`Chữ số ${d} đứng ở hàng ${['trăm','chục','đơn vị'][z]} nên có giá trị là ${g}.`)},
+  ()=>{const [a,b,c]=r.s([1,2,3,4,5,6,7,8,9]);return mc(r,'so',.5,`Số gồm ${b} chục, ${a} trăm và ${c} đơn vị là:`,a*100+b*10+c,[b*100+a*10+c,a*100+c*10+b,c*100+b*10+a],`${a} trăm, ${b} chục, ${c} đơn vị viết là ${a}${b}${c}. Nhớ đọc kĩ vì đề nói hàng chục trước.`)},
+  ()=>{const [a,b,c]=r.s([1,2,3,4,5,6,7,8,9]),l=[[a,b,c],[a,c,b],[b,a,c],[c,b,a]].map(t=>t[0]*100+t[1]*10+t[2]),g=Math.max(...l);return mc(r,'so',.5,`Số lớn nhất trong các số ${l.join('; ')} là:`,g,l,`So sánh hàng trăm trước, rồi đến hàng chục, hàng đơn vị. Số lớn nhất là ${g}.`)},
+  ()=>{const n=r.i(12,98)*10;return mc(r,'so',.5,`Số liền trước của ${n} là:`,n-1,[n+1,n-10,n-11],`Số liền trước kém số đã cho 1 đơn vị: ${n} − 1 = ${n-1}.`)}],v(0),r));
+ Q.push(V([
+  ()=>{const b=r.i(3,8),c=r.i(21,Math.floor(900/b));return mc(r,'tp',.5,`Số bị chia là ${b*c}, thương là ${b}. Số chia là:`,c,[c+10,c-10,c+5],`Muốn tìm số chia, lấy số bị chia chia cho thương: ${b*c} : ${b} = ${c}.`)},
+  ()=>{const b=r.i(3,8),c=r.i(21,Math.floor(900/b));return mc(r,'tp',.5,`Thương là ${c}, số chia là ${b}. Số bị chia là:`,b*c,[b*c+10,c+b,b*c-10],`Muốn tìm số bị chia, lấy thương nhân với số chia: ${c} × ${b} = ${b*c}.`)},
+  ()=>{const b=r.i(3,8),c=r.i(21,Math.floor(900/b));return mc(r,'tp',.5,`Tích của hai số là ${b*c}, thừa số thứ nhất là ${b}. Thừa số thứ hai là:`,c,[c+10,b*c-b,c-10],`Muốn tìm một thừa số, lấy tích chia cho thừa số kia: ${b*c} : ${b} = ${c}.`)},
+  ()=>{const a=r.i(310,900),b=r.i(105,a-90);return mc(r,'tp',.5,`Số bị trừ là ${a}, hiệu là ${a-b}. Số trừ là:`,b,[a+a-b,b+10,b-10],`Muốn tìm số trừ, lấy số bị trừ trừ đi hiệu: ${a} − ${a-b} = ${b}.`)}],v(1),r));
+ {const k=r.i(3,6),c=r.i(2,5),n=k*c,cols=c*k>20?k*(c>4?1:1):k,rows=n/cols,star=r.i(0,1);let s='';
+  for(let i=0;i<n;i++){const X=22+i%cols*42,Y=22+(i/cols|0)*40;s+=star?`<path fill="#ffd95e" d="M${X} ${Y-15}l4.5 10 11 1-8 7 2.5 11L${X} ${Y+8}l-10 6 2.5-11-8-7 11-1z"/>`:`<circle cx="${X}" cy="${Y}" r="14" fill="#e4572e"/>`}
+  const nm=star?'ngôi sao':'quả bóng';
+  Q.push(mc(r,'phan',.5,`${fr(k)} số ${nm} trong hình là:`,c,[k,c+1,c-1,n-c],`Có ${n} ${nm}. Lấy ${n} : ${k} = ${c} (${nm}).`,svg(cols*42+4,rows*40+4,s),' '+nm))}
+ Q.push(V([
+  ()=>{const a=r.i(2,9),b=r.i(2,9);return mc(r,'dv',.5,`${a} dm ${b} mm = … mm. Số thích hợp là:`,a*100+b,[a*10+b,a*100+b*10,a+b],`1 dm = 100 mm nên ${a} dm = ${a*100} mm. ${a*100} + ${b} = ${a*100+b} (mm).`)},
+  ()=>{const a=r.i(3,9),k=r.i(3,8);return mc(r,'dv',.5,`${a} mm gấp lên ${k} lần là:`,a*k,[a+k,a*k+10,a*(k-1)],`${a} × ${k} = ${a*k} (mm).`,'',' mm')},
+  ()=>{const t=r.p([['1 kg = … g',1000,'1 kg = 1000 g.'],['1 l = … ml',1000,'1 l = 1000 ml.']]);return mc(r,'dv',.5,`${t[0]}. Số thích hợp là:`,t[1],[100,10,1],t[2])},
+  ()=>mc(r,'dv',.5,'Nhiệt độ cơ thể của người bình thường khoảng:','37 °C',['27 °C','73 °C','100 °C'],'Người khoẻ mạnh có nhiệt độ cơ thể khoảng 37 °C.'),
+  ()=>{const a=r.i(3,9),b=r.i(1,9);return mc(r,'dv',.5,`${a} cm ${b} mm = … mm. Số thích hợp là:`,a*10+b,[a*100+b,a+b,a*100+b*10],`1 cm = 10 mm nên ${a} cm = ${a*10} mm. ${a*10} + ${b} = ${a*10+b} (mm).`)},
+  ()=>{const a=r.i(12,24)*10,b=r.i(11,20)*10;return mc(r,'dv',.5,`Một túi táo và một quả cân ${b} g nặng tất cả ${a+b} g. Túi táo nặng:`,a,[a+2*b,a+10,a-10],`${a+b} − ${b} = ${a} (g).`,'',' g')}],v(2),r));
+ Q.push(V([
+  ()=>{const c=r.i(4,12);return mc(r,'hinh',1,`Hình tròn nằm vừa khít trong hình vuông, bán kính hình tròn là ${c} cm. Cạnh hình vuông dài:`,2*c,[c,3*c,c+2,4*c],`Cạnh hình vuông bằng đường kính hình tròn. Đường kính gấp 2 lần bán kính: ${c} × 2 = ${2*c} (cm).`,svg(170,170,`<rect x="10" y="10" width="150" height="150"/><circle cx="85" cy="85" r="75"/><path d="M85 85H160"/>${dot(85,85)}${tx(85,78,'O')}${tx(124,78,c+' cm')}`),' cm')},
+  ()=>{const c=r.i(4,15);return mc(r,'hinh',1,`M là trung điểm của đoạn thẳng CD, MD = ${c} cm. Đoạn thẳng CD dài:`,2*c,[c,c+2,3*c],`M là trung điểm nên CM = MD = ${c} cm. CD = ${c} × 2 = ${2*c} (cm).`,svg(320,64,`<path d="M20 40H300"/>${dot(20,40)}${dot(160,40)}${dot(300,40)}${tx(20,24,'C')}${tx(160,24,'M')}${tx(300,24,'D')}${tx(230,60,c+' cm')}`),' cm')},
+  ()=>{const f=svg(190,190,`<circle cx="95" cy="98" r="72"/><path d="M23 98H167M95 98L130 35"/>${dot(95,98)}${tx(92,120,'O')}${tx(11,104,'A')}${tx(179,104,'B')}${tx(138,28,'M')}`);return mc(r,'hinh',1,'Hình tròn tâm O có:','bán kính OM, đường kính AB',['bán kính AB, đường kính OM','bán kính OA, đường kính AM','bán kính OM, đường kính OB'],'Đường kính đi qua tâm O, nối hai điểm trên đường tròn: AB. Bán kính nối tâm O với một điểm trên đường tròn: OM, OA, OB.',f)},
+  ()=>{const c=r.i(5,25);return mc(r,'hinh',1,`Đoạn thẳng PQ dài ${4*c} mm. M là trung điểm của PQ, N là trung điểm của MQ. Đoạn thẳng MN dài:`,c,[2*c,4*c,c+5],`MQ = ${4*c} : 2 = ${2*c} (mm). MN = ${2*c} : 2 = ${c} (mm).`,svg(320,50,`<path d="M20 36H300"/>${dot(20,36)}${dot(160,36)}${dot(230,36)}${dot(300,36)}${tx(20,20,'P')}${tx(160,20,'M')}${tx(230,20,'N')}${tx(300,20,'Q')}`),' mm')},
+  ()=>mc(r,'hinh',1,'Khối hộp chữ nhật có:','8 đỉnh, 6 mặt, 12 cạnh',['6 đỉnh, 8 mặt, 12 cạnh','8 đỉnh, 6 mặt, 10 cạnh','8 đỉnh, 4 mặt, 12 cạnh'],'Khối hộp chữ nhật có 8 đỉnh, 6 mặt, 12 cạnh. Các mặt đều là hình chữ nhật.',svg(230,130,'<path d="M12 42H172V118H12zM12 42L52 12H212L172 42M212 12V88L172 118"/>'))],v(0),r));
+ Q.push(V([
+  ()=>{const b=r.i(20,90),c=r.i(2,5),d=r.i(2,9)*10,a=b*c+r.i(3,20)*10,g=a-b*c+d;return mc(r,'bt',1,`Giá trị của biểu thức ${a} − ${b} × ${c} + ${d} là:`,g,[(a-b)*c+d,a-b*c-d,g+10],`Nhân trước: ${b} × ${c} = ${b*c}. Rồi từ trái sang phải: ${a} − ${b*c} + ${d} = ${g}.`)},
+  ()=>{const k=r.i(4,9);return mc(r,'bt',1,`Trong phép chia có số chia là ${k}, số dư lớn nhất có thể là:`,k-1,[k,k+1,k-2],`Số dư luôn bé hơn số chia, nên số dư lớn nhất là ${k} − 1 = ${k-1}.`)},
+  ()=>{const b=r.i(3,6),c=r.i(2,4),n=c*r.i(5,Math.floor(150/c));return mc(r,'bt',1,`Lấy ${n} gấp lên ${b} lần rồi giảm đi ${c} lần, ta được:`,n*b/c,[n*b,n+b-c,n*b/c+10],`${n} × ${b} = ${n*b}. ${n*b} : ${c} = ${n*b/c}.`)},
+  ()=>{const c=r.i(3,8),e=r.i(6,30),a=r.i(20,90),g=a+e;return mc(r,'bt',1,`Giá trị của biểu thức ${a} + ${e*c} : ${c} là:`,g,[g+10,a+e*c,Math.abs(a-e),g-10],`Chia trước: ${e*c} : ${c} = ${e}. Rồi cộng: ${a} + ${e} = ${g}.`)},
+  ()=>{const k=r.i(4,8),t=r.i(5,9)*10,g=t*k+k-1;return mc(r,'bt',1,`Phép chia có số chia là ${k}, thương là ${t}, số dư là số dư lớn nhất có thể. Số bị chia là:`,g,[t*k,g+1,g-1],`Số dư lớn nhất là ${k-1}. Số bị chia là ${t} × ${k} + ${k-1} = ${g}.`)}],v(0),r));
+ {const a=r.i(205,560),b=r.i(48,390),c=r.i(410,940),d=r.i(56,390),e=r.i(104,240),f=r.i(3,Math.min(8,Math.floor(999/e))),g=r.i(3,8),h=r.i(200,960),z=(q,A)=>({l:[q+' =',''],a:[A],ex:`${q} = ${A}`});
+  Q.push({k:'fill',t:'tinh',p:2,q:'Đặt tính rồi tính. Con đặt tính ra giấy nháp rồi ghi kết quả vào đây. Phép chia hết thì ghi dư 0.',it:[z(`${a} + ${b}`,a+b),z(`${c} − ${d}`,c-d),z(`${e} × ${f}`,e*f),{l:[`${h} : ${g} =`,'dư',''],a:[Math.floor(h/g),h%g],ex:`${h} : ${g} = ${Math.floor(h/g)}${h%g?` (dư ${h%g})`:''}`}]})}
+ Q.push(V([
+  ()=>{const a=r.i(20,90),c=r.i(3,7),e=r.i(6,28),b=r.i(3,8),d=r.i(40,80),f=r.i(8,19);return{k:'fill',t:'bt',p:1,q:'Tính giá trị của biểu thức:',it:[{l:[`${a} + ${e*c} : ${c} =`,''],a:[a+e],ex:`${a} + ${e*c} : ${c} = ${a} + ${e} = ${a+e}`},{l:[`${b} × (${d+f} − ${d}) =`,''],a:[b*f],ex:`${b} × (${d+f} − ${d}) = ${b} × ${f} = ${b*f}`}]}},
+  ()=>{const s=(L,l,R,rr,ex)=>({c:1,l:[L,R],a:[l>rr?'>':l<rr?'<':'='],ex:`${ex}, nên điền dấu ${l>rr?'>':l<rr?'<':'='}`}),a=r.i(120,300),b=r.i(110,300),k=r.i(5,9),c=r.i(6,9)*10,g=r.i(3,8),h=r.i(20,60),m=r.i(210,340),x=r.i(3,9),y=r.i(5,8),z=r.i(5,9)*10;
+   const eq=r.i(1,8)*100+r.i(1,9)*10;
+   return{k:'fill',t:'ss',p:1,q:'Điền dấu &gt;, &lt;, = thích hợp:',it:[s(`${a} cm + ${b} cm`,a+b,`${c} cm × ${k}`,c*k,`${a+b} cm và ${c*k} cm`),s('1 kg',1000,`${m} g × 3`,m*3,`1000 g và ${m*3} g`),s(`${h*g} g : ${g}`,h,`${h+60} g − 60 g`,h,`${h} g và ${h} g`),s(`${x} m`,x*100,`${z} cm × ${y}`,z*y,`${x*100} cm và ${z*y} cm`)]}},
+  ()=>{const a=r.i(120,450),b=r.i(110,450),c=r.i(210,680),d=r.i(60,300),e=r.i(3,8),f=r.i(12,Math.floor(700/e)),g=r.i(3,8),h=r.i(15,99);return{k:'fill',t:'tp',p:1,q:'Điền số thích hợp vào ô trống:',it:[{l:[`${a} +`,`= ${a+b}`],a:[b],ex:`${a+b} − ${a} = ${b}`},{l:['',`− ${c} = ${d}`],a:[c+d],ex:`${d} + ${c} = ${c+d}`},{l:[`${e*f} :`,`= ${e}`],a:[f],ex:`${e*f} : ${e} = ${f}`},{l:['',`: ${g} = ${h}`],a:[g*h],ex:`${h} × ${g} = ${g*h}`}]}}],v(0),r));
+ const t9=x==null?r.i(0,5):x%6,t10=(t9+3)%6,W=(t,p)=>({k:'word',t:'word',p,w:word(TK[t],r)});
+ Q.push(W(t9,2));
+ Q.push(V([
+  ()=>W(t10,1),
+  ()=>{const k=r.i(3,8),n=k*r.i(5,11)+r.i(1,k-1),c=Math.floor(n/k);return{k:'fill',t:'nc',p:1,q:`Lớp học có ${n} học sinh đi thuyền, mỗi thuyền chở được nhiều nhất ${k} học sinh. Hỏi cần ít nhất bao nhiêu thuyền để chở hết?`,it:[{l:['Cần ít nhất','thuyền'],a:[c+1],ex:`${n} : ${k} = ${c} (dư ${n%k}). Còn dư ${n%k} học sinh nên cần thêm 1 thuyền: ${c} + 1 = ${c+1} (thuyền)`}]}},
+  ()=>W(t10,1),
+  ()=>{const b=r.i(2,5),a=r.i(3,8),e=r.i(4,12),n=b*e;return{k:'fill',t:'nc',p:1,q:`Hà nghĩ ra một số. Lấy số đó nhân với ${a} rồi chia cho ${b} thì được ${e*a}. Hỏi Hà nghĩ ra số nào?`,it:[{l:['Số đó là',''],a:[n],ex:`Làm ngược lại từ cuối: ${e*a} × ${b} = ${e*a*b}; ${e*a*b} : ${a} = ${n}`}]}}],v(0),r));
+ return Q}
+const num=s=>{s=String(s??'').replace(/[\s.]/g,'');return/^\d+$/.test(s)?+s:NaN};
+function calcOk(s,A,i){const a=num(A['a'+i]),b=num(A['b'+i]),o=A['o'+i],c=num(A['c'+i]);
+ const set=o==s.o&&(a==s.a&&b==s.b||'+×'.includes(o)&&a==s.b&&b==s.a);return{set,full:set&&c==s.c,op:o==s.o}}
+function gradeWord(w,A,p){
+ const l1=A.l1===w.s[0].t,l2=A.l2===w.s[1].t,c1=calcOk(w.s[0],A,1),c2=calcOk(w.s[1],A,2),d=num(A.d)==w.s[1].c,u=A.u===w.u,h=p==2;let g=0;
+ if(h)g=(l1?.25:0)+(c1.full?.5:c1.set?.25:0)+(l2?.25:0)+(c2.full?.5:c2.set?.25:0)+(d?.25:0)+(d&&u?.25:0);
+ else g=(l1?.25:0)+(c1.full?.25:0)+(c2.full?.25:0)+(l2&&d&&u?.25:0);
+ const no=[];
+ if(!Object.values(A).some(Boolean))no.push('Con chưa làm bài này.');
+ else{
+  if(num(A.d)==w.s[0].c||(num(A.c1)==w.s[0].c&&!A.c2&&!A.d))no.push(w.stop);
+  if(A.l1&&!l1)no.push('Lời giải thứ nhất chưa đúng. '+w.f1);
+  if(c1.set&&!c1.full)no.push('Phép tính thứ nhất đặt đúng, nhưng tính nhầm kết quả.');else if(!c1.set)no.push('Phép tính thứ nhất: '+w.h1);
+  if(A.l2&&!l2)no.push('Lời giải thứ hai phải trả lời đúng câu hỏi của đề.');
+  if(c2.set&&!c2.full)no.push('Phép tính thứ hai đặt đúng, nhưng tính nhầm kết quả.');else if(!c2.set&&!no.includes(w.stop))no.push('Phép tính thứ hai: '+w.h2);
+  if(d&&!u)no.push('Đáp số đúng số nhưng chưa đúng đơn vị.');if(!A.d)no.push('Con quên ghi đáp số.')}
+ return{g,no,ok:g==p}}
+function gradeQ(q,A,i){
+ if(q.k=='mc')return{g:A[i]!=null&&+A[i]===q.a?q.p:0};
+ if(q.k=='word')return gradeWord(q.w,A[i]||{},q.p);
+ const ok=q.it.map((t,j)=>t.a.every((a,z)=>t.c?A[`${i}.${j}.${z}`]===a:num(A[`${i}.${j}.${z}`])===a));
+ return{g:q.p/q.it.length*ok.filter(Boolean).length,ok}}
+/*END*/
+{
+const $=i=>document.getElementById(i),app=$('app'),KEY='toan3hk1';
+let DB={hist:[],w:{},cur:null},S={v:'home'},Q=null,last=0;
+try{DB={...DB,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const pt=n=>String(Math.round(n*100)/100).replace('.',',');
+const nameOf=k=>/^d\d+$/.test(k)?'Đề '+k.slice(1):'Đề ngẫu nhiên';
+const ask=(t,p,y,f)=>{$('dt').textContent=t;$('dp').textContent=p;$('dy').textContent=y;$('dy').onclick=()=>{$('dlg').close();f()};$('dlg').showModal()};
+$('dn').onclick=()=>$('dlg').close();
+
+function dia(d){
+ const seg=(f,t,c='')=>`<i class="${c}" style="flex:${f}">${t}</i>`,row=(l,s,rest=0)=>`<div class="dr"><span>${l}</span><div class="segs">${s}${rest>0?`<span style="flex:${rest}"></span>`:''}</div></div>`;
+ if(d.k=='gap')return`<div class="dia">${row(d.la,seg(1,d.a),d.m-1)}${row(d.lb,seg(1,'','y').repeat(d.m))}<span>Cả hai: ? ${d.u}</span></div>`;
+ if(d.k=='giam')return`<div class="dia">${row(d.la,Array.from({length:d.m},()=>seg(1,'')).join(''))}${row(d.lb,seg(1,'?','y'),d.m-1)}<span>${d.la}: ${d.a} ${d.u}, chia thành ${d.m} phần bằng nhau. Cả hai: ? ${d.u}</span></div>`;
+ if(d.k=='hon')return d.o=='+'?`<div class="dia">${row(d.la,seg(3,d.a),1)}${row(d.lb,seg(3,'','y')+seg(1,'+'+d.m,'y'))}<span>Cả hai: ? ${d.u}</span></div>`:`<div class="dia">${row(d.la,seg(4,d.a))}${row(d.lb,seg(3,'?','y')+seg(1,'−'+d.m,'x'))}<span>Cả hai: ? ${d.u}</span></div>`;
+ if(d.k=='nhan')return`<div class="dia">${row('Lúc đầu',seg(1,d.a).repeat(d.m))}${row('Sau đó',seg(d.a*d.m-d.b,'còn ?','y')+seg(d.b,'bớt '+d.b,'x'))}</div>`;
+ if(d.k=='tru')return`<div class="dia">${row('Có '+d.a,seg(1,'bớt '+d.b,'x')+seg(2.4,'còn lại ?','y'))}${row(`Chia ${d.m} phần`,`<span style="flex:1"></span><span class="segs" style="flex:2.4">${seg(1,'?','y').repeat(d.m)}</span>`)}</div>`;
+ return`<div class="dia chain"><i>${d.a} ${d.n}</i> mỗi hộp ${d.m} → <i>? hộp</i> mỗi thùng ${d.b} → <i>? thùng</i></div>`}
+const sol=w=>`<div class="sol"><b>Bài giải</b>${w.s.map(s=>`<p>${s.t}</p><p><b>${s.a} ${s.o} ${s.b} = ${s.c} (${s.u})</b></p>`).join('')}<p>Đáp số: ${w.s[1].c} ${w.n}</p></div>`;
+// Ô nhập của bài giải: k là tiền tố khoá, A là câu trả lời
+const inp=(id,v,l,dis)=>`<input class="n" id="${id}" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="${l}" value="${esc(v)}" ${dis}>`;
+const sel=(id,v,os,l,dis,c='o')=>`<select class="${c}" id="${id}" aria-label="${l}" ${dis}><option value="">${c=='un'?'đơn vị':'?'}</option>${os.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+const lg=(w,k,i,A,dis)=>`<div class="pick long">${w.opt.map((o,z)=>`<label><input type="radio" name="${k}l${i}" id="${k}l${i}_${z}" value="${esc(o)}" ${A['l'+i]===o?'checked':''} ${dis}>${o}</label>`).join('')}</div>`;
+const pc=(k,i,A,dis)=>`<div class="calc">${inp(`${k}a${i}`,A['a'+i],'Số thứ nhất',dis)}${sel(`${k}o${i}`,A['o'+i],['+','−','×',':'],'Dấu phép tính',dis)}${inp(`${k}b${i}`,A['b'+i],'Số thứ hai',dis)} = ${inp(`${k}c${i}`,A['c'+i],'Kết quả',dis)}</div>`;
+const ds=(w,k,A,dis)=>`<div class="calc">Đáp số: ${inp(k+'d',A.d,'Đáp số',dis)}${sel(k+'u',A.u,w.uo,'Đơn vị',dis,'un')}</div>`;
+const form=(w,k,A,dis='')=>[1,2].map(i=>`<div class="st"><b>Lời giải ${i}: con chọn câu phù hợp</b>${lg(w,k,i,A,dis)}<b>Phép tính ${i}</b>${pc(k,i,A,dis)}</div>`).join('')+`<div class="st">${ds(w,k,A,dis)}</div>`;
+
+function qHtml(q,i,A,res){
+ const dis=res?'disabled':'',g=res&&gradeQ(q,A,i);
+ let b='';
+ if(q.k=='mc')b=(q.fig||'')+`<div class="pick ${q.o.some(o=>o.length>18)?'long':''}">${q.o.map((o,z)=>`<label class="${res?(z==q.a?'r':+A[i]===z&&A[i]!=null?'w':''):''}"><input type="radio" name="q${i}" id="q${i}_${z}" value="${z}" ${A[i]!=null&&+A[i]===z?'checked':''} ${dis}><span><b>${'ABCD'[z]}.</b> ${o}</span></label>`).join('')}</div>`;
+ else if(q.k=='word')b=form(q.w,`w${i}_`,A[i]||{},dis);
+ else b=`<div class="items">${q.it.map((t,j)=>`<div class="it">${q.it.length>1?'abcd'[j]+')':''} ${t.l.map((s,z)=>s+(z<t.a.length?' '+(t.c?sel(`f${i}.${j}.${z}`,A[`${i}.${j}.${z}`],['>','<','='],'Dấu so sánh',dis):inp(`f${i}.${j}.${z}`,A[`${i}.${j}.${z}`],'Câu trả lời',dis))+' ':'')).join('')}${res?`<span class="${g.ok[j]?'good':'badc'}">${g.ok[j]?'Đúng':'Sai'}</span>`:''}</div>`).join('')}</div>`;
+ let ex='';
+ if(res){const full=g.g>=q.p;
+  ex=`<div class="note">${q.k=='mc'?`<p>${q.ex}</p>`:q.k=='fill'?q.it.map((t,j)=>g.ok[j]&&q.it.length>1?'':`<p>${t.ex}.</p>`).join('')||'<p>Con làm đúng hết.</p>':(g.no.map(n=>`<p>${n}</p>`).join('')+dia(q.w.dia)+sol(q.w)+(full?'':`<button data-go="prac" data-t="${q.w.type}">Luyện dạng này</button>`))}</div>`}
+ return`<section class="q" id="cau${i+1}"><h3>Câu ${i+1}. <small>(${pt(q.p)} điểm)</small>${res?` <span class="${g.g>=q.p?'good':'badc'}">${pt(g.g)}/${pt(q.p)}</span>`:''}</h3><p>${q.k=='word'?q.w.q:q.q}</p>${b}${ex}</section>`}
+const done=(q,i,A)=>q.k=='mc'?A[i]!=null:q.k=='word'?['l1','a1','o1','b1','c1','l2','a2','o2','b2','c2','d','u'].every(k=>A[i]?.[k]):q.it.every((t,j)=>t.a.every((_,z)=>A[`${i}.${j}.${z}`]));
+const dots=t=>{const n=Math.min(3,DB.w[t]?.st||0);return`<span class="dots">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')} ${n>2?'Đã vững':'Đúng '+n+'/3 bài liên tiếp'}</span>`};
+const topics=(Q,A)=>{const m={};Q.forEach((q,i)=>{const z=m[q.t]=m[q.t]||[0,0];z[0]+=gradeQ(q,A,i).g;z[1]+=q.p});return m};
+const tpRows=m=>Object.entries(m).map(([k,[g,p]])=>`<div class="tp"><span>${TP[k]}</span><div><i class="${g/p<.6?'lo':''}" style="width:${g/p*100}%"></i></div><b>${pt(g)}/${pt(p)}</b></div>`).join('');
+
+const VIEW={
+home(){
+ const c=DB.cur,weak=TK.find(t=>(DB.w[t]?.st||0)<3)||'gap',H=DB.hist,sum={};
+ H.forEach(h=>Object.entries(topics(exam(h.k),h.A)).forEach(([k,[g,p]])=>{const z=sum[k]=sum[k]||[0,0];z[0]+=g;z[1]+=p}));
+ return`<header class="band board"><div class="hero"><div><h1>Thi thử Toán 3 học kì 1</h1><p>Mỗi đề 10 câu, 40 phút, thang điểm 10. Chuẩn bị giấy nháp và bút chì trước khi bắt đầu nhé.</p><div class="row">${c?`<button class="go" data-go="resume">Làm tiếp ${nameOf(c.k)}</button>`:`<button class="go" data-go="exam" data-k="d${Math.min(6,[1,2,3,4,5,6].find(n=>!H.some(h=>h.k=='d'+n))||1)}">Vào thi ngay</button>`}<button data-go="prac" data-t="${weak}">Luyện 2 phép tính</button></div></div>
+ <div><p>Buổi sáng bán 45 kg gạo, buổi chiều gấp 3 lần buổi sáng. Cả hai buổi bán bao nhiêu?</p>${dia({k:'gap',a:45,m:3,la:'Buổi sáng',lb:'Buổi chiều',u:'kg'})}<p><b>Bước 1</b> &nbsp;Buổi chiều: 45 × 3 = 135 (kg)<br><b>Bước 2</b> &nbsp;Cả hai buổi: 45 + 135 = 180 (kg)</p></div></div></header>
+ <section class="band grid"><h2>Luyện bài giải 2 phép tính</h2><p>Tìm số chưa biết trước, rồi mới trả lời câu hỏi của đề. Đúng 3 bài liên tiếp là vững dạng đó.</p><div class="cards">${TK.map(t=>`<button data-go="prac" data-t="${t}"><h3>${TY[t].n}</h3><span>${TY[t].d}</span>${dots(t)}</button>`).join('')}<button data-go="prac" data-t="mix"><h3>Trộn các dạng</h3><span>Tự nhận ra bài thuộc dạng nào, giống như lúc thi thật.</span></button></div></section>
+ <section class="band"><h2>Chọn đề thi</h2><div class="cards">${[1,2,3,4,5,6].map(n=>{const h=H.filter(h=>h.k=='d'+n),b=h.length?Math.max(...h.map(h=>h.s)):null;return`<button data-go="exam" data-k="d${n}">${b!=null?`<b class="big">${pt(b)}</b>`:''}<h3>Đề ${n}</h3><span>${h.length?`Đã làm ${h.length} lần, điểm cao nhất ghi bên phải`:'Chưa làm'}</span></button>`}).join('')}<button data-go="exam" data-k="new"><h3>Đề ngẫu nhiên</h3><span>Mỗi lần bấm ra một đề khác.</span></button></div></section>
+ <section class="band grid"><h2>Kết quả cho bố mẹ xem</h2>${H.length?`<p>Điểm từng phần, cộng dồn ${H.length} lần thi. Phần màu đỏ là phần đạt dưới 60%.</p>${tpRows(sum)}<h3 style="margin-top:24px">Các lần thi</h3><div class="cards">${H.map((h,i)=>`<button data-go="old" data-i="${i}"><b class="big">${pt(h.s)}</b><h3>${nameOf(h.k)}</h3><span>${esc(h.d)}, làm trong ${Math.max(1,Math.round(h.t/60))} phút</span></button>`).reverse().join('')}</div><p><button data-go="wipe">Xoá kết quả đã lưu</button></p>`:'<p>Chưa có lần thi nào. Sau khi bé nộp bài, điểm và phần còn yếu sẽ hiện ở đây. Kết quả lưu trên trình duyệt của máy này.</p>'}</section>`},
+exam(){const c=DB.cur;return`<div class="bar"><b id="clock"></b><span id="prog"></span><span class="sp"></span><button data-go="home">Tạm nghỉ</button><button class="go" data-go="submit">Nộp bài</button></div><div class="grid sheet"><h2>${nameOf(c.k)}: Kiểm tra cuối học kì 1, Toán 3</h2><p class="soft">Đọc kĩ đề, tính ra giấy nháp rồi điền kết quả.</p><h3 style="margin-top:20px">Phần 1. Trắc nghiệm (4 điểm)</h3>${Q.map((q,i)=>(i==6?'<h3 style="margin-top:28px">Phần 2. Tự luận (6 điểm)</h3>':'')+qHtml(q,i,c.A)).join('')}<button class="go" data-go="submit">Nộp bài</button></div>`},
+result(){const h=DB.hist[S.i],m=topics(Q,h.A);return`<header class="band board"><div class="hero"><div><div class="score">${pt(h.s)}</div><h2>${nameOf(h.k)}</h2><p>${h.s>=9?'Con làm rất tốt. Giữ vững nhé.':h.s>=7?'Con làm khá tốt. Xem lại các câu sai rồi thử đề khác nhé.':'Con xem lại từng câu sai bên dưới, rồi luyện thêm dạng đó nhé.'}</p><div class="row"><button class="go" data-go="home">Về trang đầu</button><button data-go="exam" data-k="${esc(h.k)}">Làm lại đề này</button></div></div><div style="--act:#ffd95e;--line:#ffffff40;--red:#ff9c8a">${tpRows(m)}</div></div></header><div class="grid sheet"><h2>Xem lại bài làm</h2>${Q.map((q,i)=>qHtml(q,i,h.A,1)).join('')}</div>`},
+prac(){
+ const p=S.P,w=word(p.ty,rng(p.seed)),A=p.A;S.w=w;
+ const N=['Chọn lời giải 1','Phép tính 1','Chọn lời giải 2','Phép tính 2','Đáp số'];let b='';
+ if(p.m=='guide'){const ask2=w.q.replace(/<[^>]+>/g,'').match(/Hỏi .*$/)[0];
+  const T=[`Đề hỏi: “${ask2}” Con phải tìm số nào trước?`,'Viết phép tính để tìm số đó.','Có số đó rồi. Giờ con viết lời giải cho câu hỏi của đề.','Viết phép tính thứ hai.','Ghi đáp số, nhớ cả đơn vị.'];
+  const F=[d=>lg(w,'p_',1,A,d),d=>pc('p_',1,A,d),d=>lg(w,'p_',2,A,d),d=>pc('p_',2,A,d),d=>ds(w,'p_',A,d)];
+  for(let i=0;i<Math.min(p.st,5);i++)b+=i%2==0&&i<4?`<div class="st"><p>${w.s[i/2].t}</p></div>`:i<4?`<p class="good">${w.s[(i-1)/2].a} ${w.s[(i-1)/2].o} ${w.s[(i-1)/2].b} = ${w.s[(i-1)/2].c} (${w.s[(i-1)/2].u})</p>`:`<div class="st"><p class="good">Đáp số: ${w.s[1].c} ${w.n}</p></div>`;
+  if(p.st<5)b+=`<div class="st"><b>${T[p.st]}</b>${F[p.st]('')}</div>`}
+ else b=form(w,'p_',A,p.fin?'disabled':'');
+ return`<div class="bar"><button data-go="home">Về trang đầu</button><b>${TY[p.t]?.n||'Trộn các dạng'}</b></div><div class="grid sheet"><div class="row"><button class="${p.m=='guide'?'go':''}" data-go="mode" data-m="guide">Làm từng bước</button><button class="${p.m=='self'?'go':''}" data-go="mode" data-m="self">Tự trình bày</button><span class="soft">${p.m=='guide'?'Được nhắc ở mỗi bước.':'Tự làm cả bài như lúc thi. Đúng 3 bài liên tiếp là vững.'}</span></div>
+ <section class="q"><h3>${w.q}</h3>${p.m=='guide'||p.dia||p.fin?dia(w.dia):`<p><button data-go="dia">Xem sơ đồ</button></p>`}${b}
+ <div id="msg" role="status">${p.msg?`<div class="note">${p.msg}</div>`:''}</div>${p.fin&&p.m=='self'?sol(w):''}
+ <div class="row" style="margin-top:16px">${p.fin?'<button class="go" data-go="next">Bài tiếp theo</button>':`<button class="go" data-go="check">${p.m=='guide'?'Kiểm tra bước này':'Chấm bài'}</button>`}</div></section>${TY[p.t]?`<div class="soft">${dots(p.t)}</div>`:''}</div>`}};
+
+function show(v,top=1){S.v=v;app.innerHTML=VIEW[v]();if(top)scrollTo(0,0);last=Date.now();if(v=='exam')tick()}
+function tick(){if(S.v!='exam'||!DB.cur)return;const n=Date.now();DB.cur.left-=Math.min(60,(n-last)/1000);last=n;const l=Math.max(0,Math.ceil(DB.cur.left)),c=$('clock');
+ c.textContent=`${l/60|0}:${String(l%60).padStart(2,'0')}`;c.className=l<300?'late':'';$('prog').textContent=`Xong ${Q.filter((q,i)=>done(q,i,DB.cur.A)).length}/10 câu`;save();if(l<=0){$('dlg').open&&$('dlg').close();submit()}}
+setInterval(tick,1000);
+function submit(){const c=DB.cur,s=Q.reduce((t,q,i)=>t+gradeQ(q,c.A,i).g,0);
+ Q.forEach((q,i)=>q.k=='word'&&mark(q.w.type,gradeQ(q,c.A,i).ok));
+ DB.hist.push({k:c.k,A:c.A,s:Math.round(s*100)/100,t:2400-Math.max(0,c.left),d:new Date().toLocaleDateString('vi-VN')});DB.cur=null;S.i=DB.hist.length-1;save();show('result')}
+function mark(t,ok){const z=DB.w[t]=DB.w[t]||{n:0,ok:0,st:0};z.n++;if(ok){z.ok++;z.st++}else z.st=0;save()}
+function start(k){if(k=='new')k='r'+Date.now().toString(36);DB.cur={k,A:{},left:2400};Q=exam(k);save();show('exam')}
+function newP(t,m){S.P={t,ty:t=='mix'?TK[Math.random()*6|0]:t,m,seed:'p'+Math.random(),A:{},st:0,tr:0,miss:0,msg:'',fin:0}}
+function check(){const p=S.P,w=S.w,A=p.A;
+ if(p.m=='self'){const g=gradeWord(w,A,2);p.fin=1;mark(p.ty,g.ok);p.msg=g.ok?'<p class="good">Đúng cả bài. Con giỏi lắm!</p>':`<p class="badc">Được ${pt(g.g)}/2 điểm.</p>`+g.no.map(n=>`<p>${n}</p>`).join('')+'<p>So với bài giải mẫu bên dưới nhé.</p>';return show('prac',0)}
+ const s=w.s[p.st<2?0:1],i=p.st<2?1:2;let ok,h,ans;
+ if(p.st==0||p.st==2){ok=A['l'+i]===s.t;ans=s.t;h=!A['l'+i]?'Con chọn một câu nhé.':i==1?w.f1:'Đọc lại câu hỏi của đề. Lời giải này phải trả lời đúng câu hỏi đó.'}
+ else if(p.st<4){const c=calcOk(s,A,i);ok=c.full;ans=`${s.a} ${s.o} ${s.b} = ${s.c}`;h=c.set?'Phép tính đúng rồi, con tính lại kết quả nhé.':c.op?'Dấu đúng rồi. Con xem lại hai số trong phép tính.':i==1?w.h1:w.h2}
+ else{ok=num(A.d)==s.c&&A.u===w.u;ans=`${s.c} ${w.u}`;h=num(A.d)==w.s[0].c?w.stop:num(A.d)==s.c?'Con chọn lại đơn vị nhé.':'Đáp số là kết quả của phép tính thứ hai.'}
+ if(ok){p.st++;p.tr=0;p.msg=p.st>4?`<p class="good">Xong cả bài!</p><p>${p.miss?'Làm thêm một bài nữa cho quen nhé.':'Con làm đúng ngay từ đầu. Thử chế độ “Tự trình bày” xem sao.'}</p>`:'<p class="good">Đúng rồi. Sang bước tiếp theo.</p>'}
+ else{p.tr++;p.miss++;p.msg=`<p class="badc">Chưa đúng.</p><p>${h}</p>`+(p.tr>1?`<p>Đáp án của bước này: <b>${ans}</b>. Con điền lại nhé.</p>`:'')}
+ if(p.st>4)p.fin=1;show('prac',0)}
+const GO={home:()=>show('home'),resume:()=>{Q=exam(DB.cur.k);show('exam')},
+ exam:d=>DB.cur?ask('Đang có bài làm dở',`${nameOf(DB.cur.k)} chưa nộp. Bắt đầu đề khác thì bài đó sẽ mất.`,'Bắt đầu đề khác',()=>start(d.k)):start(d.k),
+ submit:()=>{const n=Q.filter((q,i)=>!done(q,i,DB.cur.A)).length;ask('Nộp bài?',n?`Còn ${n} câu con chưa làm xong.`:'Con đã làm đủ 10 câu. Đã kiểm tra lại chưa?','Nộp bài',submit)},
+ old:d=>{S.i=+d.i;Q=exam(DB.hist[S.i].k);show('result')},
+ wipe:()=>ask('Xoá kết quả?','Tất cả điểm và tiến độ luyện tập trên máy này sẽ mất.','Xoá hết',()=>{DB={hist:[],w:{},cur:null};save();show('home')}),
+ prac:d=>{newP(d.t,(DB.w[d.t]?.st||0)>0||d.t=='mix'?'self':'guide');show('prac')},
+ mode:d=>{newP(S.P.t,d.m);show('prac')},next:()=>{newP(S.P.t,S.P.m);show('prac')},dia:()=>{S.P.dia=1;show('prac',0)},check};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)GO[b.dataset.go](b.dataset)});
+app.addEventListener('input',e=>{const t=e.target,id=t.type=='radio'?t.name:t.id;let m;
+ if(m=/^p_(.+)$/.exec(id))S.P.A[m[1]]=t.value;
+ else if(!DB.cur||S.v!='exam')return;
+ else if(m=/^w(\d+)_(.+)$/.exec(id))(DB.cur.A[m[1]]=DB.cur.A[m[1]]||{})[m[2]]=t.value;
+ else if(m=/^[qf](.+)$/.exec(id))DB.cur.A[m[1]]=t.value;save()});
+const boot=d=>{if(d?.v){S=d;if(S.v=='exam'&&DB.cur)Q=exam(DB.cur.k);else if(S.v=='result'&&DB.hist[S.i])Q=exam(DB.hist[S.i].k);else if(S.v!='prac')S.v='home'}show(S.v,0)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script></body></html>
